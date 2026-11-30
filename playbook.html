@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Playbook · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.pb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;border:2px solid var(--ink)}
+.pb div{padding:16px;border-right:2px solid var(--ink);position:relative}
+.pb div:last-child{border-right:0;background:var(--pink);color:#fff}
+.pb b{font:700 44px/1 "Space Grotesk",sans-serif;display:block;margin-bottom:8px}
+.pb h3{margin-bottom:6px}
+.pb p{font-size:15px;margin:0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px}
+.case{background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
+.case .amt{font:700 clamp(36px,4vw,48px)/1 "Space Grotesk",sans-serif;color:var(--pink);margin:10px 0}
+.case dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;font-size:15px;margin:10px 0 0}
+.case dt{color:var(--mut);font-weight:600}
+.case dd{margin:0}
+.bar{height:14px;background:var(--pink);margin-top:4px}
+.scale{margin-top:18px}
+.scale div{display:grid;grid-template-columns:12em minmax(0,1fr) 5em;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.scale span:last-child{font-weight:700;white-space:nowrap;text-align:right}
+@media(max-width:760px){.pb{grid-template-columns:minmax(0,1fr)}.pb div{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(max-width:520px){.scale div{grid-template-columns:minmax(0,1fr) 4.5em}.scale div .lab{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">Follow the <i>Chips</i></a><div class="links"><a href="timeline.html">Timeline</a><a href="network.html">Network</a><a href="journey.html">Chip journey</a><a href="play.html">Play</a><a href="playbook.html" aria-current="page">Playbook</a><a href="sources.html">Sources</a><a class="cta" href="present.html">Present ▶</a></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <h1>Same four moves, different players</h1>
+  <p class="lede">The charged chip-diversion cases of 2026 all follow the same playbook.</p>
+  <div class="pb">
+   <div><b>1</b><h3>Front company</h3><p>A new or repurposed firm places the order as if for itself.</p></div>
+   <div><b>2</b><h3>Third country</h3><p>Malaysia, Singapore, Thailand, Hong Kong, where rules were looser.</p></div>
+   <div><b>3</b><h3>Fake end user</h3><p>Paperwork, or even dummy servers, says the chips stayed put.</p></div>
+   <div><b>4</b><h3>China</h3><p>Shipped on, or rented out remotely.</p></div>
+  </div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>The cases</h2>
+  <div class="cases">
+   <div class="case"><span class="mut small">Indicted Mar 19, 2026 · U.S.</span><h3>Supermicro co-founder</h3><div class="amt">$2.5B</div><p>Wally Liaw and two others allegedly routed servers with B200 and H200 GPUs through a Southeast Asian company to China.</p><dl><dt>Trick</dt><dd>Thousands of non-working dummy servers staged for auditors</dd><dt>Speed</dt><dd>$510M through in three weeks (Apr–May 2025)</dd><dt>Sayari</dt><dd>Supermicro flagged for law-enforcement action; Liaw flagged</dd></dl><p class="small mut" style="margin-top:auto;padding-top:12px"><a href="https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence">DOJ press release</a></p></div>
+   <div class="case"><span class="mut small">Indicted Aug 25, 2026 · Taiwan</span><h3>An NVIDIA insider</h3><div class="amt">130 servers</div><p>A Taiwan-based NVIDIA manager allegedly helped ship B300 servers to China. 74 got through; customs stopped 56.</p><dl><dt>Trick</dt><dd>A fake Taiwan data center as cover</dd><dt>First</dt><dd>First criminal case naming an NVIDIA employee</dd></dl><p class="small mut" style="margin-top:auto;padding-top:12px"><a href="https://www.ainvest.com/news/china-chip-smuggling-cases-reveal-nvidia-blind-spots-2610">AInvest</a></p></div>
+   <div class="case"><span class="mut small">Charged Oct 2, 2026 · U.S.</span><h3>Earthmade Computer</h3><div class="amt">$300M+</div><p>Greg Lui allegedly disguised NVIDIA server shipments through Malaysia, Singapore and Hong Kong.</p><dl><dt>Trick</dt><dd>Three-country routing</dd><dt>Sayari</dt><dd>Set up 2023-11-10 to "resell computer hardware"; one man is CEO, director and registered agent</dd></dl><p class="small mut" style="margin-top:auto;padding-top:12px"><a href="https://shattered.io/nvidia-gpu-smuggling-case-300-million-2026">Shattered.io</a></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ink">
+ <div class="wrap">
+  <h2>Megaspeed alone bought more than the charged cases combined</h2>
+  <div class="scale" id="scale"></div>
+  <p class="mut small" style="margin-top:12px">Megaspeed: "more than $4 billion" of NVIDIA chips (NYT, Nov 18). Megaspeed has not been charged; its purchases are not all alleged to be illegal.</p>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><div class="next"><a href="play.html"><span>Chapter 4</span>← Play</a><a href="sources.html" style="text-align:right"><span>Chapter 6</span>Sources and method →</a></div></div></section>
+<script>
+{
+const R=[["Megaspeed purchases (not charged)",4],["Supermicro case",2.5],["Earthmade case",0.3]];
+document.getElementById('scale').innerHTML=R.map(([l,v],k)=>`<div><span class="lab">${l}</span><span class="bar" style="width:${v/4*100}%;${k?'background:#9fbcc7':''}"></span><span>$${v}B</span></div>`).join('');
+}
+</script>
+</body>
+</html>

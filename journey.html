@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chip Journey · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.route{position:relative;height:230px;background:var(--night);margin-top:20px}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route text{font:600 14px Inter,sans-serif}
+.tok{transition:transform .9s cubic-bezier(.6,0,.3,1)}
+.st{cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;margin-top:18px}
+.card h2{margin:8px 0 10px}
+.card .k{font-size:14px;color:var(--mut);font-weight:600}
+.rcpt{background:#fff;color:#111;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px 14px;border:1px dashed #999;margin-top:12px;overflow-wrap:anywhere}
+.rcpt em{font-style:normal;color:#c0145a;font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ctl .btn{justify-content:center;min-width:140px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.two .card{border-top:6px solid var(--pink)}
+.two .card:last-child{border-top-color:#2e8fbd}
+.two ol{padding-left:20px;margin:8px 0 0}
+.two li{margin-bottom:6px}
+@media(max-width:600px){.route{height:440px}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.ctl{flex-direction:row;flex-wrap:wrap}.ctl .btn{flex:1 1 120px;min-width:0}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">Follow the <i>Chips</i></a><div class="links"><a href="timeline.html">Timeline</a><a href="network.html">Network</a><a href="journey.html" aria-current="page">Chip journey</a><a href="play.html">Play</a><a href="playbook.html">Playbook</a><a href="sources.html">Sources</a><a class="cta" href="present.html">Present ▶</a></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <h1>Follow one GPU, until the trail goes cold</h1>
+  <p class="lede">A single B200 module makes six stops. Click a stop or press Next to move the chip.</p>
+  <div class="route" id="route" aria-label="Route of a GPU"></div>
+  <div class="stage">
+   <div class="card" id="card" aria-live="polite"></div>
+   <div class="ctl"><button class="btn" id="prev">← Back</button><button class="btn pink" id="nxt">Next stop →</button><button class="btn ghost" id="play">▶ Autoplay</button></div>
+  </div>
+ </div>
+</main>
+
+<section class="band ink">
+ <div class="wrap">
+  <h2>Two ways a chip can "reach" China</h2>
+  <div class="two">
+   <div class="card"><span class="k">Physical smuggling</span><h3 style="margin:6px 0">Move the boxes</h3><ol><li>A front company orders servers</li><li>They ship to a third country</li><li>Dummy servers are left for inspectors</li><li>The real ones travel on to China</li></ol><p class="mut small" style="margin-top:10px">Example: the Supermicro case, $2.5B (DOJ, Mar 2026)</p></div>
+   <div class="card"><span class="k">Remote access</span><h3 style="margin:6px 0">Move the computing</h3><ol><li>The chips stay in a Malaysian data center</li><li>A Chinese company rents them over the internet</li><li>No chip ever crosses the border</li><li>Legal until the Nov 16, 2026 rule</li></ol><p class="mut small" style="margin-top:10px">Example: Megaspeed's SpeedMatrix running chips for Alibaba (NYT)</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><div class="next"><a href="network.html"><span>Chapter 2</span>← The network</a><a href="play.html" style="text-align:right"><span>Chapter 4</span>Play →</a></div></div></section>
+
+<script>
+{
+const S=[
+ {n:"California",k:"Stop 1 · Santa Clara, USA",h:"NVIDIA designs the chip",p:"The B200 and H100 are NVIDIA's top AI chips. Since Oct 2022, they need a U.S. license to go to China, and none were granted for these buyers.",r:null},
+ {n:"Taiwan",k:"Stop 2 · Taiwan",h:"A server maker builds it in",p:"Chips are made in Taiwan and installed into GPU modules and servers by server makers. Giga Computing (Gigabyte's server arm) made 181 shipments to SpeedMatrix alone.",r:"Shipper: GIGA COMPUTING TECHNOLOGY CO LTD · Taiwan"},
+ {n:"In transit",k:"Stop 3 · Customs",h:"The paperwork says Malaysia",p:"The declared buyer is a Megaspeed company in Malaysia. This came six months after NVIDIA put Megaspeed on its no-sell list: the order goes through a server maker, not NVIDIA.",r:"2025-12-10 · TW → MY · <em>MODULE NV GPU B200 AIR SINGLE 4PCS</em> → MEGASPEED INTERNATIONAL PTE LTD"},
+ {n:"Johor",k:"Stop 4 · Johor, Malaysia",h:"A data center full of boxes",p:"SpeedMatrix received 2,033 shipments in 14 months. In Sep 2024, a U.S. official visiting Megaspeed's data center found NVIDIA gear still in its boxes.",r:"SpeedMatrix Sdn Bhd · c/o data centre, KIDEX Kulai, Johor · 2,033 shipments"},
+ {n:"Rented out",k:"Stop 5 · The cloud",h:"Rented to a Chinese giant",p:"NYT reports SpeedMatrix ran NVIDIA chips for Alibaba, Megaspeed's customer and financial backer. Renting from Southeast Asia was not banned until the Nov 16, 2026 rule.",r:null},
+ {n:"China?",k:"Stop 6 · ???",h:"Here the records stop",p:"Customs data shows chips arriving in Malaysia and Indonesia. It does not show them going on to China. Whether any did is what the Justice Department's criminal investigation is looking at. No charges have been announced.",r:null}
+];
+let i=0,timer=null;const R=document.getElementById('route'),$=id=>document.getElementById(id);
+function pts(){const W=R.clientWidth,H=R.clientHeight,v=W<600,n=S.length;return S.map((s,k)=>v?{x:54,y:36+k*(H-72)/(n-1),v}:{x:60+k*(W-120)/(n-1),y:H*0.46,v});}
+function draw(){const W=R.clientWidth,H=R.clientHeight,P=pts();
+ const path=P.map((p,k)=>(k?'L':'M')+p.x+' '+p.y).join(' ');
+ const last=P[P.length-1],prev=P[P.length-2];
+ R.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><path d="${P.slice(0,-1).map((p,k)=>(k?'L':'M')+p.x+' '+p.y).join(' ')}" stroke="#2e8fbd" stroke-width="4" fill="none"/><path d="M${prev.x} ${prev.y}L${last.x} ${last.y}" stroke="#ff2e7e" stroke-width="4" stroke-dasharray="8 8" fill="none"/>
+ ${P.map((p,k)=>`<g class="st" data-k="${k}"><circle cx="${p.x}" cy="${p.y}" r="${k===S.length-1?14:11}" fill="${k<=i?'#ff2e7e':'#06222e'}" stroke="${k===S.length-1?'#ff2e7e':'#e4f3f8'}" stroke-width="3"/>${k===S.length-1?`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" fill="#fff" style="font-weight:700">?</text>`:''}<text x="${p.v?p.x+30:p.x}" y="${p.v?p.y+5:p.y+42}" text-anchor="${p.v?'start':'middle'}" fill="${k===i?'#ffffff':'#9fbcc7'}" style="font-weight:${k===i?700:500}">${S[k].n}</text></g>`).join('')}
+ <g class="tok" id="tok" style="transform:translate(${P[i].x}px,${P[i].y-(P[i].v?0:34)}px)"><g transform="translate(${P[i].v?-38:0} 0)"><rect x="-14" y="-14" width="28" height="28" rx="3" fill="#3ddc97" stroke="#06222e" stroke-width="2"/><rect x="-7" y="-7" width="14" height="14" fill="#06222e"/>${[-8,0,8].map(o=>`<path d="M${o} -14v-5M${o} 14v5M-14 ${o}h-5M14 ${o}h5" stroke="#3ddc97" stroke-width="2"/>`).join('')}</g></g></svg>`;}
+function card(){const s=S[i];$('card').innerHTML=`<span class="k">${s.k}</span><h2>${s.h}</h2><p>${s.p}</p>${s.r?`<div class="rcpt">${s.r}</div>`:''}`;$('prev').disabled=i===0;$('nxt').disabled=i===S.length-1;}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));const P=pts(),t=R.querySelector('#tok');
+ if(!t)draw();else{t.style.transform=`translate(${P[i].x}px,${P[i].y-(P[i].v?0:34)}px)`;
+  R.querySelectorAll('.st').forEach(g=>{const n=+g.dataset.k,tx=g.querySelectorAll('text'),lab=tx[tx.length-1];g.querySelector('circle').setAttribute('fill',n<=i?'#ff2e7e':'#06222e');lab.setAttribute('fill',n===i?'#ffffff':'#9fbcc7');lab.style.fontWeight=n===i?700:500;});}
+ card();}
+function toggle(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Autoplay';return;}if(i===S.length-1)go(0);timer=setInterval(()=>{if(i>=S.length-1)toggle();else go(i+1)},3500);$('play').textContent='❚❚ Pause';}
+R.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)go(+g.dataset.k)});
+$('prev').onclick=()=>go(i-1);$('nxt').onclick=()=>go(i+1);$('play').onclick=toggle;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+const ro=new ResizeObserver(draw);ro.observe(R);go(0);
+}
+</script>
+</body>
+</html>

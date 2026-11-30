@@ -13,7 +13,7 @@
 
 1. **Oct 29, 2026:** *The New York Times* reports that NVIDIA CEO **Jensen Huang** had a close relationship with **Alice Huang (Huang Le)**. She is a Chinese executive whom U.S. officials suspect of working with China's spy agency, the Ministry of State Security (MSS).
 2. She used to run **Megaspeed**, a Singapore "cloud computing" company that bought **more than $4 billion of NVIDIA chips** and has been under U.S. investigation since 2024 for possibly sending them on to China.
-3. Jensen Huang **resigned on Nov 12**. After pressure from the White House, the board **reinstated him on Nov 23**.
+3. Jensen Huang **resigned** (accepted Nov 11, announced Nov 12). After pressure from the White House, the board **reinstated him on Nov 23**.
 4. The same day, the U.S. **blacklisted Megaspeed and 6 related companies** by adding them to the Entity List.
 5. **Our angle:** we used Sayari to look *underneath* Megaspeed. It began as a Chinese video-game company, was renamed, and then set up a web of new companies across Singapore, Malaysia, Thailand and Indonesia. Customs records show NVIDIA GPUs flowing into them.
 
@@ -107,10 +107,24 @@ The playbook in all three: **a front company → a third country → falsified "
 
 ---
 
+## 🌐 The website: 8 pages
+| Page | What you can do |
+|---|---|
+| [Home](https://bkrashi.github.io/nvidia-saga/) | The case file: key numbers, who's who, chapter links |
+| [Timeline](https://bkrashi.github.io/nvidia-saga/timeline.html) | Step through 31 events (← → keys or autoplay) and filter by storyline |
+| [Network](https://bkrashi.github.io/nvidia-saga/network.html) | Click the ownership map; switch "today" and "before Oct 2023"; light up shared people, addresses, offshore owners |
+| [Chip journey](https://bkrashi.github.io/nvidia-saga/journey.html) | Move one GPU from California to Taiwan to Malaysia, until the trail goes cold |
+| [Play](https://bkrashi.github.io/nvidia-saga/play.html) | Game 1: fact or just a story? Game 2: spot the shell company on a real Sayari profile |
+| [Playbook](https://bkrashi.github.io/nvidia-saga/playbook.html) | Supermicro, the Taiwan insider and Earthmade compared |
+| [Sources](https://bkrashi.github.io/nvidia-saga/sources.html) | Method, caveats, every link |
+| [**Present ▶**](https://bkrashi.github.io/nvidia-saga/present.html) | 13 full-screen slides. ← → to move, **N** for speaker notes, **F** for fullscreen |
+
+**To present in class:** open Present mode, press F, and use the arrow keys. Some speaker notes suggest when to switch to a live demo (the network map, the chip journey or the games).
+
 ## 📁 Repo contents
 | File | What's in it |
 |---|---|
-| [`index.html`](index.html) | The presentation website (open in a browser, or via GitHub Pages) |
+| `index.html`, `timeline.html`, `network.html`, `journey.html`, `play.html`, `playbook.html`, `sources.html`, `present.html`, `style.css` | The website (plain HTML; no build step) |
 | [`research/sayari-findings.md`](research/sayari-findings.md) | Full Sayari results: entity IDs, registration numbers, officers, trade records |
 | [`research/sources.md`](research/sources.md) | Every news and primary source, with links |
 | [`research/method.md`](research/method.md) | How we used Sayari and Tavily, step by step |

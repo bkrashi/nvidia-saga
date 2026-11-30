@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+.claim{background:var(--night);color:var(--nightink);padding:clamp(22px,3vw,36px);min-height:290px;display:flex;flex-direction:column}
+.claim .q{font:700 clamp(24px,3vw,34px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:10px 0 22px}
+.claim .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--nightmut)}
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.ans button{min-height:56px;border:2px solid #24566a;background:#0c3242;color:#e4f3f8;font-weight:600;cursor:pointer;padding:8px}
+.ans button:hover{border-color:#e4f3f8}
+.ans button.right{background:#3ddc97;color:#06222e;border-color:#3ddc97}
+.ans button.wrong{background:#ff2e7e;border-color:#ff2e7e;color:#fff}
+.ans button[disabled]{cursor:default}
+.why{margin-top:16px;font-size:16px;color:#cfe4ec;min-height:0}
+.why b{color:#fff}
+.score{font:700 64px/1 "Space Grotesk",sans-serif}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.dots i{width:22px;height:22px;border:2px solid var(--line);display:block}
+.dots i.ok{background:#3ddc97;border-color:#3ddc97}.dots i.no{background:var(--pink);border-color:var(--pink)}
+.legend dt{font-weight:700;margin-top:10px}.legend dd{margin:0;color:var(--mut);font-size:15px}
+.profile{background:#fff;color:#111;border:1px solid var(--line);font:15px/1.4 ui-monospace,Menlo,monospace}
+.profile h3{font-family:"Space Grotesk",sans-serif;background:#06222e;color:#fff;padding:14px 16px;margin:0}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #e3e3e3;background:#fff;color:#111;padding:12px 16px;cursor:pointer;font:inherit;position:relative}
+.row:hover{background:#f2f8fb}
+.row span{color:#667;font-family:Inter,sans-serif;font-size:14px}
+.row.sel{background:#ffe3ee;box-shadow:inset 4px 0 0 #ff2e7e}
+.row.hit::after{content:"✓ red flag";position:absolute;right:12px;top:12px;font:700 12px Inter,sans-serif;color:#0a7a4f}
+.row.miss::after{content:"missed";position:absolute;right:12px;top:12px;font:700 12px Inter,sans-serif;color:#c0145a}
+.row.fa::after{content:"normal";position:absolute;right:12px;top:12px;font:700 12px Inter,sans-serif;color:#667}
+.row em{display:none;grid-column:1/-1;font-style:normal;font-family:Inter,sans-serif;font-size:14px;color:#334}
+.done .row em{display:block}
+.done .row{cursor:default}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ans{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">Follow the <i>Chips</i></a><div class="links"><a href="timeline.html">Timeline</a><a href="network.html">Network</a><a href="journey.html">Chip journey</a><a href="play.html" aria-current="page">Play</a><a href="playbook.html">Playbook</a><a href="sources.html">Sources</a><a class="cta" href="present.html">Present ▶</a></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <h1>Game 1: Fact, or just a story?</h1>
+  <p class="lede">Investigators sort every claim into one of three bins. Can you? Nine claims from this case.</p>
+  <div class="game">
+   <div class="claim" id="claim" aria-live="polite"></div>
+   <div>
+    <div class="score" id="score">0/0</div>
+    <div class="dots" id="dots"></div>
+    <dl class="legend">
+     <dt>Confirmed</dt><dd>A record or official document says it directly.</dd>
+     <dt>Reported, not proven</dt><dd>Journalists or officials claim it, or it is inferred, but no record or court has established it.</dd>
+     <dt>Not supported</dt><dd>The evidence points the other way.</dd>
+    </dl>
+   </div>
+  </div>
+ </div>
+</main>
+
+<section class="band ink">
+ <div class="wrap">
+  <h2>Game 2: Spot the shell company</h2>
+  <p class="mut" style="max-width:62ch">This is a real company profile from Sayari: one of the seven firms blacklisted on Nov 23. Click every line you find suspicious, then check your answers.</p>
+  <div class="game">
+   <div class="profile" id="profile"></div>
+   <div>
+    <div class="score" id="s2" style="color:var(--nightink)">?/5</div>
+    <p class="mut" id="s2t">Five lines are red flags. Three are normal.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pink" id="check">Check my answers</button><button class="btn ghost" id="reset" style="color:var(--nightink);border-color:var(--nightink)">Reset</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><div class="next"><a href="journey.html"><span>Chapter 3</span>← Chip journey</a><a href="playbook.html" style="text-align:right"><span>Chapter 5</span>The playbook →</a></div></div></section>
+
+<script>
+{
+const B=["Confirmed","Reported, not proven","Not supported"];
+const Q=[
+ ["Megaspeed used to be called 7Road International.",0,"Singapore's registry, via Sayari, lists \"7Road International\" as its former name, and the Entity List rule uses it as an alias."],
+ ["Alice Huang was a Chinese spy.",1,"Reported by NYT and the FT. The Attorney General says no conclusion has been reached, and CNN reports officials disagree. She has not been charged."],
+ ["Jensen Huang left NVIDIA and was reinstated within two weeks.",0,"NVIDIA's own press releases: resignation announced Nov 12, reinstatement Nov 23."],
+ ["Megaspeed has been criminally charged.",2,"No. The Justice Department is investigating, but no charges have been announced. The Entity List is a regulatory action."],
+ ["Megaspeed's NVIDIA chips ended up in China.",1,"That is the suspicion being investigated. Customs data shows chips arriving in Malaysia and Indonesia, not leaving for China."],
+ ["Megaspeed director \"Kang Kai\" is Alice Huang's partner, Kang Wei.",2,"Different given names. A shared surname is a lead, not a match. Kang Wei does not appear in Sayari at all."],
+ ["Two Megaspeed companies rent next-door offices.",0,"Sayari: MSFusion is in unit B0341 and Megaspeed Sdn Bhd in B0342 of the same Johor building."],
+ ["Apex Enterprise Solutions is owned by Alibaba.",1,"Strong clues: a Lazada One address, a parent called Cloud Intelligence (Cayman), group procurement. But no record names Alibaba. It is an inference."],
+ ["GPUs kept arriving at Megaspeed after NVIDIA's no-sell decision.",0,"Customs rows show B200 and H100 modules arriving in Dec 2025, six months after the June 2025 no-sell listing."]
+];
+let n=0,got=[];const $=id=>document.getElementById(id);
+function dots(){$('dots').innerHTML=Q.map((q,k)=>`<i class="${got[k]===true?'ok':got[k]===false?'no':''}"></i>`).join('');$('score').textContent=got.filter(Boolean).length+'/'+got.length;}
+function ask(){
+ if(n>=Q.length){const s=got.filter(Boolean).length;$('claim').innerHTML=`<div class="meta"><span>Finished</span></div><div class="q">You sorted ${s} of ${Q.length} correctly.</div><p class="why">${s>=7?'Investigator material. You kept proof and suspicion apart.':'The trap: confusing what is reported with what is proven. Try again?'}</p><div style="margin-top:auto"><button class="btn pink" id="again">Play again</button></div>`;$('again').onclick=()=>{n=0;got=[];dots();ask();};return;}
+ const [c]=Q[n];$('claim').innerHTML=`<div class="meta"><span>Claim ${n+1} of ${Q.length}</span><span>Which bin?</span></div><div class="q">“${c}”</div><div class="why" id="why"></div><div class="ans">${B.map((b,k)=>`<button data-k="${k}">${b}</button>`).join('')}</div>`;
+}
+$('claim').addEventListener('click',e=>{const b=e.target.closest('.ans button');if(!b||b.disabled)return;const [,a,w]=Q[n],k=+b.dataset.k,ok=k===a;
+ got[n]=ok;document.querySelectorAll('.ans button').forEach(x=>{x.disabled=true;if(+x.dataset.k===a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+ $('why').innerHTML=`<b>${ok?'Correct.':'Not quite. It is '+B[a].toLowerCase()+'.'}</b> ${w}`;dots();
+ const nb=document.createElement('button');nb.className='btn pink';nb.style.marginTop='14px';nb.textContent=n===Q.length-1?'See score':'Next claim →';nb.onclick=()=>{n++;ask();};$('why').appendChild(document.createElement('br'));$('why').appendChild(nb);});
+dots();ask();
+
+const P=[
+ ["Company","MSFUSION SDN. BHD.",0,"A name alone tells you nothing."],
+ ["Country","Malaysia",0,"Malaysia is a major, legitimate data-center hub."],
+ ["Registration no.","202401009375",0,"A normal Malaysian company number. Every company has one."],
+ ["Incorporated","2024-03-07",1,"One of five sister companies created within about 12 months, right after U.S. chip rules tightened."],
+ ["Address","Unit B 0341, Block B, Eko Galleria, Johor",1,"Its sister company Megaspeed Sdn Bhd sits in unit B0342, next door."],
+ ["Company secretary","ANG KONG SIANG",1,"The same secretary serves all three Malaysian Megaspeed firms, and is flagged for registrations at many companies."],
+ ["Current owner","WFCT CAYMAN HOLDINGS LIMITED (100%)",1,"A Cayman Islands holding company, so the real owner is hidden from public view."],
+ ["Former owners","SPEEDMATRIX SDN BHD; MEGASPEED INTL PTE LTD",1,"Owned by both a subsidiary and that subsidiary's parent: circular-looking, and then moved offshore."]
+];
+let sel=new Set(),done=false;
+function prof(){$('profile').className='profile'+(done?' done':'');$('profile').innerHTML=`<h3>Sayari entity profile</h3>`+P.map(([l,v,f,w],k)=>{let c=sel.has(k)?'sel':'';if(done)c+=f&&sel.has(k)?' hit':f?' miss':sel.has(k)?' fa':'';return `<button class="row ${c}" data-k="${k}"><span>${l}</span><b style="font-weight:600">${v}</b><em>${w}</em></button>`}).join('');}
+$('profile').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r||done)return;const k=+r.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);prof();});
+$('check').onclick=()=>{done=true;const hit=P.filter((p,k)=>p[2]&&sel.has(k)).length,fa=P.filter((p,k)=>!p[2]&&sel.has(k)).length;$('s2').textContent=hit+'/5';$('s2t').textContent=(hit===5&&!fa?'Perfect. ':'')+`You caught ${hit} of 5 red flags`+(fa?` and flagged ${fa} normal line${fa>1?'s':''}.`:'.')+' Every one of these was public before the blacklist.';prof();};
+$('reset').onclick=()=>{sel.clear();done=false;$('s2').textContent='?/5';$('s2t').textContent='Five lines are red flags. Three are normal.';prof();};
+prof();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Network · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}
+.map{background:var(--card);border:1px solid var(--line);padding:18px}
+.note{background:var(--pinkbg);border-left:4px solid var(--pink);padding:10px 14px;margin-bottom:16px;font-size:15px;min-height:48px}
+.tier{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.down{height:30px;width:2px;background:var(--ink);margin:4px auto;position:relative;transition:opacity .3s}
+.down::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.down.dash{background:repeating-linear-gradient(var(--mut) 0 4px,transparent 4px 8px)}
+.down.dash::after{border-top-color:var(--mut)}
+.lbl{text-align:center;font-size:13px;color:var(--mut);margin-top:-2px;transition:opacity .3s}
+.node{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);padding:9px 12px;min-height:44px;text-align:left;cursor:pointer;flex:1 1 150px;max-width:260px;position:relative;transition:opacity .3s,transform .3s,border-color .3s,background .3s}
+.node small{display:block;font-size:13px;color:var(--mut)}
+.node b{font-weight:600;font-size:15px}
+.node:hover,.node:focus-visible{border-color:var(--ink);outline:none}
+.node[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.node.hub{max-width:420px;flex-basis:320px;border-width:3px}
+.node.bl::after{content:"BLACKLISTED";position:absolute;top:-9px;right:6px;background:var(--pink);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;letter-spacing:.04em;transition:opacity .3s}
+.node .hint{display:none;margin-top:6px;font-size:12px;font-weight:700;color:var(--pink)}
+.map.m .node{opacity:.25}
+.map.m .node.hi{opacity:1;border-color:var(--pink);transform:scale(1.04)}
+.map.m .node.hi .hint{display:block}
+.map.m .down,.map.m .lbl{opacity:.3}
+.map.then .node.bl::after{opacity:0}
+.side{display:flex;gap:10px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.side p{font-size:14px;color:var(--mut);margin:0;flex:1 1 200px}
+.panel{background:var(--night);color:var(--nightink);padding:20px;position:sticky;top:70px}
+.panel h3{font-size:22px;margin-bottom:4px}
+.panel .meta{font-size:14px;color:var(--nightmut);margin-bottom:12px}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin-bottom:6px}
+.panel .src{font-size:13px;color:var(--nightmut);margin-top:12px;overflow-wrap:anywhere}
+.flags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.flags li{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.flags li b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.node{max-width:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">Follow the <i>Chips</i></a><div class="links"><a href="timeline.html">Timeline</a><a href="network.html" aria-current="page">Network</a><a href="journey.html">Chip journey</a><a href="play.html">Play</a><a href="playbook.html">Playbook</a><a href="sources.html">Sources</a><a class="cta" href="present.html">Present ▶</a></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <h1>Who owns Megaspeed? Follow the paper</h1>
+  <p class="lede">This is the ownership map from Sayari's registry data. Pick a view to light up a pattern, then click any company for its file.</p>
+  <div class="chips" id="modes" style="margin-top:18px">
+   <button class="chip" data-m="now" aria-pressed="true">Today</button>
+   <button class="chip" data-m="then">Before Oct 2023</button>
+   <button class="chip" data-m="people">Shared people</button>
+   <button class="chip" data-m="address">Shared addresses</button>
+   <button class="chip" data-m="offshore">Offshore owners</button>
+   <button class="chip" data-m="new">Brand-new companies</button>
+  </div>
+  <div class="case">
+   <div class="map" id="map">
+    <div class="note" id="note"></div>
+    <div class="tier"><button class="node" data-k="shenzhen"><small>China · game company</small><b>Shenzhen 7Road Technology</b><span class="hint"></span></button><button class="node" data-k="hk"><small>Hong Kong</small><b>7Road International HK</b><span class="hint"></span></button></div>
+    <div class="down dash" id="c1"></div><div class="lbl" id="l1">owned 100% before the sale</div>
+    <div class="tier"><button class="node" data-k="tan"><small>Person · Singapore</small><b>Tan Yong Pong</b><span class="hint"></span></button><button class="node bl" data-k="swift"><small>Singapore · set up Oct 31, 2023</small><b>Swiftdata Pte Ltd</b><span class="hint"></span></button></div>
+    <div class="down" id="c2"></div><div class="lbl" id="l2">owns 100% today</div>
+    <div class="tier"><button class="node hub bl" data-k="mega" aria-pressed="true"><small>Singapore · formerly "7Road International"</small><b>Megaspeed International Pte Ltd</b><span class="hint"></span></button></div>
+    <div class="down"></div><div class="lbl">subsidiaries</div>
+    <div class="tier"><button class="node bl" data-k="sm"><small>Malaysia</small><b>SpeedMatrix</b><span class="hint"></span></button><button class="node bl" data-k="msb"><small>Malaysia</small><b>Megaspeed Sdn Bhd</b><span class="hint"></span></button><button class="node bl" data-k="msf"><small>Malaysia</small><b>MSFusion</b><span class="hint"></span></button><button class="node bl" data-k="th"><small>Thailand</small><b>Megaspeed (Thailand)</b><span class="hint"></span></button><button class="node" data-k="id"><small>Indonesia · trade only</small><b>PT Megaspeed Indonesia</b><span class="hint"></span></button></div>
+    <div class="side"><button class="node bl" data-k="apex"><small>Singapore · Cayman owner</small><b>Apex Enterprise Solutions</b><span class="hint"></span></button><p>Also blacklisted. Registered at Lazada One, Alibaba's Singapore office. Sayari shows no ownership link to the cluster above.</p></div>
+   </div>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+</main>
+
+<section class="band ink">
+ <div class="wrap">
+  <h2>Six shell-company red flags, all public before the blacklist</h2>
+  <ol class="flags" style="color:var(--ink)">
+   <li><b>The rename</b>Business on file went from "publishing of games software" to data hosting.</li>
+   <li><b>New companies, fast</b>Five vehicles incorporated between Jul 2023 and Jul 2024.</li>
+   <li><b>Same people everywhere</b>One company secretary for all three Malaysian firms, plus a shared director.</li>
+   <li><b>Next-door offices</b>Units B0341 and B0342 in the same Johor building.</li>
+   <li><b>Offshore layers</b>MSFusion and Apex sit under Cayman Islands holding companies.</li>
+   <li><b>Nominee fingerprints</b>Four directors flagged for being registered at many companies.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><div class="next"><a href="timeline.html"><span>Chapter 1</span>← Timeline</a><a href="journey.html" style="text-align:right"><span>Chapter 3</span>Chip journey →</a></div></div></section>
+
+<script>
+{
+const D={
+ mega:{t:"Megaspeed International Pte Ltd",m:"Singapore · UEN 201535940Z · incorporated 2015-09-28",tags:["Entity List","Adverse media","Mass address use"],li:["Formerly <b>7Road International</b>, a game publisher's arm","Owned 100% by Swiftdata today; 7Road HK before","13 director records, including a former director <b>HUANG LE</b>","4 directors flagged for registrations at many companies","Received a B200 GPU module from Taiwan, Dec 10, 2025"],s:"Sayari FN6-5HO_izVKgXRmQfy1jg"},
+ swift:{t:"Swiftdata Pte Ltd",m:"Singapore · UEN 202343345K · incorporated 2023-10-31",tags:["Entity List"],li:["Sole owner and director: Tan Yong Pong","Set up the same month Megaspeed was sold","Now Megaspeed's 100% parent"],s:"Sayari suMpm_3sU-j4OqC5_21HYA"},
+ tan:{t:"Tan Yong Pong",m:"Person · Malaysia / Singapore",tags:["Financial-crime media flag (related record)"],li:["Owns 100% of Swiftdata","Director of Megaspeed Pte and SpeedMatrix; former director of MSFusion","Megaspeed's chief executive, per reporting"],s:"Sayari UgBjqNy6EV40_Aq5bF6rng"},
+ hk:{t:"7Road International HK Ltd",m:"Hong Kong · Jaffe Road, Wanchai",tags:["Former owner"],li:["Former 100% owner of Megaspeed (then 7Road International)","Sayari traces it up to Shenzhen 7Road Technology"],s:"Sayari ownership trace (partial path)"},
+ shenzhen:{t:"Shenzhen 7Road Technology",m:"China · USCC 914403006718876931",tags:["Mainland parent"],li:["深圳第七大道科技有限公司, a video-game company","One hop above 7Road HK in the ownership trace","Reporting says the business was split off in 2023"],s:"Sayari beneficial-owner trace"},
+ sm:{t:"SpeedMatrix Sdn Bhd",m:"Malaysia · 202401005674 · incorporated 2024-02-07",tags:["Entity List","Nominee-linked control"],li:["Registered c/o data centers in Kulai, Johor","<b>2,033 shipments</b> received, Jan 2025 – Feb 2026","Top supplier AIVRES (Inspur): 1,294 shipments","Reportedly ran NVIDIA chips for Alibaba in Johor (NYT)"],s:"Sayari mT36ZKxU6CJ3k_iSvPbE7g"},
+ msb:{t:"Megaspeed International Sdn Bhd",m:"Malaysia · 202401026595 · incorporated 2024-07-03",tags:["Entity List"],li:["Office unit B0342, Eko Galleria, Johor","Director KANG KAI (not the same name as Kang Wei)","Same company secretary as SpeedMatrix and MSFusion"],s:"Sayari URvHx-DKHorck1VqtP1WTg"},
+ msf:{t:"MSFusion Sdn Bhd",m:"Malaysia · 202401009375 · incorporated 2024-03-07",tags:["Entity List","Offshore owner"],li:["Office unit B0341, next door to Megaspeed Sdn Bhd","Now owned 100% by WFCT Cayman Holdings","Formerly owned by both SpeedMatrix and Megaspeed"],s:"Sayari iIGaqak0QygB_eecCv2FTQ"},
+ th:{t:"Megaspeed (Thailand) Co., Ltd.",m:"Thailand · Siam Piwat Tower, Bangkok",tags:["Entity List"],li:["Known in Sayari only from the blacklist record","Carries the alias \"7Road International\"","Receives shipments from SpeedMatrix"],s:"Sayari 0zUxR6GkANFU7u5pxANFRw"},
+ id:{t:"PT Megaspeed International Indonesia",m:"Indonesia · Jakarta and Cikarang",tags:["Not blacklisted"],li:["256 shipments received","\"MODULE NVIDIA GPU H100 SINGLE\" from Taiwan, Dec 2025 – Jun 2026","Many GPU boards carry repair (RMA) numbers: chips in heavy use"],s:"Sayari PYinpvTxlr74auP7vyhhYA"},
+ apex:{t:"Apex Enterprise Solutions (Singapore)",m:"Singapore · UEN 202328612H · incorporated 2023-07-19",tags:["Entity List","Cayman owner"],li:["Registered at Lazada One, Alibaba's Singapore office","Owner: Cloud Intelligence (Cayman) Holding","Purpose: \"procurement activities for group companies\"","Alibaba link is our inference; Sayari doesn't name it"],s:"Sayari kgOzK8ClxChEhBBegmWmcQ"}
+};
+const M={
+ now:{n:"<b>Today:</b> a Singapore holding company owned by one person sits on top. Seven of these firms were blacklisted on Nov 23, 2026.",hi:null},
+ then:{n:"<b>Before Oct 2023:</b> Megaspeed was 7Road International, owned through Hong Kong by a Shenzhen video-game company. Swiftdata and the Malaysian firms did not exist yet.",hi:{shenzhen:"Owner then",hk:"Owner then",mega:"Still called 7Road",th:"Uses the 7Road alias"},l1:"owned 100% (then)",l2:"did not exist yet"},
+ people:{n:"<b>Shared people:</b> Tan Yong Pong is on four boards (one former). One company secretary, Ang Kong Siang, is registered at all three Malaysian firms. Huang Le is a former Megaspeed director.",hi:{tan:"Owner and director",swift:"Director: Tan",mega:"Director: Tan; former: Huang Le",sm:"Director: Tan · Sec: Ang",msb:"Sec: Ang",msf:"Former director: Tan · Sec: Ang"}},
+ address:{n:"<b>Shared addresses:</b> MSFusion is in unit B0341 and Megaspeed Sdn Bhd is in B0342, in the same building. SpeedMatrix is registered \"care of\" data centers.",hi:{msf:"Unit B0341",msb:"Unit B0342",sm:"c/o data centers"}},
+ offshore:{n:"<b>Offshore owners:</b> two blacklisted firms are owned from the Cayman Islands, where owners don't have to be disclosed publicly.",hi:{msf:"Owner: WFCT Cayman",apex:"Owner: Cloud Intelligence (Cayman)"}},
+ new:{n:"<b>Brand-new companies:</b> five were incorporated in about 12 months, right after the U.S. tightened chip rules in Oct 2023.",hi:{apex:"Jul 19, 2023",swift:"Oct 31, 2023",sm:"Feb 7, 2024",msf:"Mar 7, 2024",msb:"Jul 3, 2024"}}
+};
+const map=document.getElementById('map'),panel=document.getElementById('panel'),nodes=[...map.querySelectorAll('.node')];
+function show(k){const d=D[k];nodes.forEach(n=>n.setAttribute('aria-pressed',n.dataset.k===k));
+ panel.innerHTML=`<h3>${d.t}</h3><div class="meta">${d.m}</div>${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="src">Source: ${d.s}</div>`;}
+function mode(m){const c=M[m];document.querySelectorAll('#modes .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ document.getElementById('note').innerHTML=c.n;map.classList.toggle('m',!!c.hi);map.classList.toggle('then',m==='then');
+ nodes.forEach(n=>{const h=c.hi&&c.hi[n.dataset.k];n.classList.toggle('hi',!!h);n.querySelector('.hint').textContent=h||'';});
+ document.getElementById('l1').textContent=c.l1||'owned 100% before the sale';document.getElementById('l2').textContent=c.l2||'owns 100% today';
+ document.getElementById('c1').classList.toggle('dash',m!=='then');
+ const first=c.hi?Object.keys(c.hi)[0]:'mega';show(first);}
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)mode(b.dataset.m)});
+nodes.forEach(n=>n.addEventListener('click',()=>show(n.dataset.k)));
+mode('now');
+}
+</script>
+</body>
+</html>

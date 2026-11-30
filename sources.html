@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sources and Method · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.steps .card{border-top:6px solid var(--ink)}
+.steps .card:nth-child(2){border-top-color:var(--pink)}
+.steps b{font:700 15px Inter,sans-serif;color:var(--mut);display:block;margin-bottom:6px}
+.steps ul{padding-left:18px;margin:8px 0 0;font-size:15px}
+td a{overflow-wrap:anywhere}
+.cave{columns:2 320px;column-gap:28px;padding-left:18px}
+.cave li{margin-bottom:10px;break-inside:avoid}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">Follow the <i>Chips</i></a><div class="links"><a href="timeline.html">Timeline</a><a href="network.html">Network</a><a href="journey.html">Chip journey</a><a href="play.html">Play</a><a href="playbook.html">Playbook</a><a href="sources.html" aria-current="page">Sources</a><a class="cta" href="present.html">Present ▶</a></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <h1>How we investigated</h1>
+  <div class="steps">
+   <div class="card"><b>Step 1 · Tavily</b><h3>Get the story straight</h3><ul><li>Searched current news on NVIDIA, Megaspeed and chip smuggling</li><li>Extracted full text of NVIDIA press releases and the DOJ indictment</li><li>Cross-checked the chronology against primary documents</li></ul></div>
+   <div class="card"><b>Step 2 · Sayari</b><h3>Look under the company</h3><ul><li><code>search_entities</code>: find the right Megaspeed (UEN 201535940Z)</li><li><code>find_beneficial_owners</code>: 7Road HK → Shenzhen 7Road; Swiftdata → Tan Yong Pong</li><li><code>traverse_network</code>, <code>get_entity_profile</code>: officers, addresses, subsidiaries</li><li><code>search_suppliers</code>, <code>search_shipments</code>: customs rows</li><li><code>check_watchlist</code>: Entity List flags</li></ul></div>
+   <div class="card"><b>Step 3 · Judgment</b><h3>Separate fact from inference</h3><ul><li>Every claim tagged: record, report or inference</li><li>A matching name is a lead, never proof</li><li>Allegations labeled as allegations</li></ul></div>
+  </div>
+ </div>
+</main>
+
+<section class="band ink">
+ <div class="wrap">
+  <h2>What the records don't prove</h2>
+  <ul class="cave">
+   <li>No one in the Megaspeed story has been criminally charged. The Entity List is a regulatory action. Megaspeed denies wrongdoing.</li>
+   <li>U.S. officials disagree in public about whether Alice Huang was a spy. Singapore did not investigate her for espionage.</li>
+   <li>Sayari lists a "HUANG LE" as former director: probably her, but there is no birth date to confirm it.</li>
+   <li>Kang Wei does not appear in Sayari. Director "Kang Kai" is a different name.</li>
+   <li>"Apex = Alibaba" is inferred from its address and parent name, not from a record.</li>
+   <li>Customs data shows GPUs arriving in Malaysia and Indonesia, not leaving for China. We pulled shipment counts, not dollar values.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Claim</th><th>Source</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Claim">Board investigation opened (Nov 8)</td><td data-l="Source"><a href="https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors">NVIDIA press release</a></td></tr>
+    <tr><td data-l="Claim">Huang resigns; Kress interim CEO (Nov 12)</td><td data-l="Source"><a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">NVIDIA press release</a></td></tr>
+    <tr><td data-l="Claim">Huang reinstated (Nov 23)</td><td data-l="Source"><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">NVIDIA press release</a></td></tr>
+    <tr><td data-l="Claim">Q3 revenue $115.8B (Nov 17)</td><td data-l="Source"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027">NVIDIA Investor Relations</a></td></tr>
+    <tr><td data-l="Claim">Supermicro $2.5B indictment</td><td data-l="Source"><a href="https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence">U.S. Department of Justice</a></td></tr>
+    <tr><td data-l="Claim">Full chronology, Megaspeed history, Commerce timeline</td><td data-l="Source"><a href="https://en.wikipedia.org/wiki/Jensen_Huang_scandal">Wikipedia</a> (summarizing NYT, WSJ, FT, CNN, Bloomberg)</td></tr>
+    <tr><td data-l="Claim">Alice Huang in contact with MSS officer</td><td data-l="Source"><a href="https://www.tbsnews.net/worldbiz/usa/alice-huang-touch-chinese-spy-agency-during-affair-nvidia-ceo-nyt-says-1611341">Reuters via TBS</a></td></tr>
+    <tr><td data-l="Claim">Stock −4.3% on Nov 9</td><td data-l="Source"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-09-2026">WSJ</a></td></tr>
+    <tr><td data-l="Claim">Seven firms on the Entity List (Nov 23)</td><td data-l="Source"><a href="https://www.techtimes.com/articles/331401/20261123/us-adds-nvidia-customer-megaspeed-entity-list-exports-seven-firms-now-need-licenses.htm">TechTimes</a>, <a href="https://inksight.us/megaspeed-entity-list">Inksight</a></td></tr>
+    <tr><td data-l="Claim">Taiwan NVIDIA manager case</td><td data-l="Source"><a href="https://www.ainvest.com/news/china-chip-smuggling-cases-reveal-nvidia-blind-spots-2610">AInvest</a></td></tr>
+    <tr><td data-l="Claim">Earthmade $300M case</td><td data-l="Source"><a href="https://shattered.io/nvidia-gpu-smuggling-case-300-million-2026">Shattered.io</a></td></tr>
+    <tr><td data-l="Claim">Ownership, officers, addresses, customs rows</td><td data-l="Source">Sayari knowledge graph; entity IDs in <a href="https://github.com/bkrashi/nvidia-saga/blob/main/research/sayari-findings.md">sayari-findings.md</a></td></tr>
+   </tbody>
+  </table></div>
+  <div class="next"><a href="playbook.html"><span>Chapter 5</span>← The playbook</a><a href="present.html" style="text-align:right"><span>Wrap up</span>Presentation mode →</a></div>
+ </div>
+</section>
+</body>
+</html>

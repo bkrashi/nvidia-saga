@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Present · Follow the Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Presentation: one 16:9 slide fitted to the screen, keyboard driven */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#020f15;color:#e4f3f8;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.stagewrap{flex:1;display:grid;place-items:center;padding:12px;min-height:0;container-type:size}
+.deck{width:min(100cqw,calc(100cqh*16/9));aspect-ratio:16/9;position:relative;container-type:size;background:#06222e;overflow:hidden}
+.slide{position:absolute;inset:0;padding:6cqh 6cqw;display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateX(1.5cqw)}to{opacity:1;transform:none}}
+.slide.light{background:#dff1f7;color:#06222e}
+.slide.pink{background:#ff2e7e;color:#fff}
+h1,h2{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.02;margin:0}
+h1{font-size:9cqw}
+h2{font-size:5cqw;margin-bottom:3.5cqh}
+.k{font-size:1.8cqw;font-weight:600;opacity:.75;margin-bottom:2.5cqh}
+p,li{font-size:2.2cqw;line-height:1.4}
+.big{font:700 13cqw/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.hl{color:#ff2e7e}
+.light .hl{color:#d1145f}
+.g{display:grid;gap:2.2cqw}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.box{border-top:.5cqh solid #ff2e7e;padding-top:1.6cqh}
+.box b{font:700 2.6cqw "Space Grotesk",sans-serif;display:block;margin-bottom:.8cqh}
+.box span{font-size:1.75cqw;opacity:.85;line-height:1.35;display:block}
+.chain{display:flex;align-items:center;gap:1.2cqw;flex-wrap:nowrap}
+.chain div{border:.35cqw solid currentColor;padding:1.6cqh 1.4cqw;font-size:1.7cqw;line-height:1.3;flex:1}
+.chain div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:2.1cqw}
+.chain .x{border-color:#ff2e7e;background:#ff2e7e;color:#fff}
+.chain i{font-style:normal;font-size:3cqw;flex:none}
+.rc{background:#fff;color:#111;font:1.75cqw/1.6 ui-monospace,Menlo,monospace;padding:2.4cqh 2cqw}
+.rc div{display:flex;justify-content:space-between;gap:2cqw;border-bottom:1px dashed #bbb;padding:.9cqh 0}
+.rc em{font-style:normal;color:#c0145a;font-weight:700}
+ul{margin:0;padding-left:2.4cqw}
+li{margin-bottom:1.4cqh}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw;position:relative;margin-top:2cqh}
+.tl::before{content:"";position:absolute;left:0;right:0;top:1.3cqh;height:.4cqh;background:#24566a}
+.tl div{position:relative;padding-top:4.5cqh;font-size:1.75cqw;line-height:1.35}
+.tl div::before{content:"";position:absolute;top:0;left:0;width:3cqh;height:3cqh;border-radius:50%;background:#ff2e7e}
+.tl b{display:block;font:700 2.4cqw "Space Grotesk",sans-serif;margin-bottom:.6cqh}
+.stamp{display:inline-block;border:.5cqw solid #ff2e7e;color:#ff2e7e;font:700 3cqw "Space Grotesk",sans-serif;padding:.6cqh 1.5cqw;transform:rotate(-6deg);margin-top:3cqh}
+.bar{display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);font-size:14px;background:#06222e;flex-wrap:wrap}
+.bar button,.bar a{font:600 14px Inter,sans-serif;color:#e4f3f8;background:#0c3242;border:1px solid #24566a;min-height:40px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar button:hover,.bar a:hover{border-color:#e4f3f8}
+.bar .ct{font-variant-numeric:tabular-nums;color:#9fbcc7;margin:0 6px}
+.prog{height:4px;background:#0c3242}.prog i{display:block;height:100%;background:#ff2e7e;transition:width .3s}
+.notes{background:#0c3242;color:#cfe4ec;padding:12px max(2vw,12px);font-size:16px;line-height:1.5;max-height:22vh;overflow:auto;border-top:2px solid #ff2e7e}
+.notes b{color:#fff}
+.help{margin-left:auto;color:#9fbcc7;font-size:13px}
+@media(max-width:700px){.help{display:none}}
+</style>
+</head>
+<body>
+<div class="prog"><i id="prog"></i></div>
+<div class="stagewrap"><div class="deck" id="deck">
+
+<section class="slide" data-n="Open with the hook. Introduce yourself and the tools: Sayari for company records, Tavily for news.">
+ <div class="k">The NVIDIA saga · investigated with Sayari and Tavily</div>
+ <h1>Follow the <span class="hl">chips</span></h1>
+ <p style="margin-top:4cqh;max-width:60cqw;opacity:.85">How a Singapore shell-company network sits under the biggest tech scandal of 2026.</p>
+</section>
+
+<section class="slide light" data-n="Pause after the question. Let it land: these look like two separate stories, but they're one.">
+ <div class="k">November 2026</div>
+ <div class="g g3">
+  <div><div class="big">Nov 11</div><p>NVIDIA's CEO resigns.</p></div>
+  <div><div class="big">Nov 23</div><p>He's reinstated.</p></div>
+  <div><div class="big hl">Nov 23</div><p>Seven companies are blacklisted.</p></div>
+ </div>
+ <h2 style="margin-top:6cqh">What connects them?</h2>
+</section>
+
+<section class="slide" data-n="Keep it to one line each. Stress that Alice Huang has not been charged and officials disagree about the spy claim.">
+ <h2>The people</h2>
+ <div class="g g4">
+  <div class="box"><b>Jensen Huang</b><span>NVIDIA co-founder and CEO. Out Nov 11, back Nov 23.</span></div>
+  <div class="box"><b>Alice Huang</b><span>a.k.a. Huang Le. Former Megaspeed chief. Suspected of MSS ties; not charged.</span></div>
+  <div class="box"><b>Tan Yong Pong</b><span>Owns Megaspeed through Swiftdata, set up Oct 2023.</span></div>
+  <div class="box"><b>Kang Wei</b><span>Her reported partner; introduced her to Jensen. Not in company records.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-n="This is the scandal half. The open letter drew 178,000 signatures; Trump publicly called for a second chance; the board said it got input from senior U.S. officials.">
+ <h2>The scandal in five beats</h2>
+ <div class="tl">
+  <div><b>Oct 29</b>NYT: CEO seen as target of a Chinese spy plot</div>
+  <div><b>Nov 8</b>He admits an affair; board opens an investigation</div>
+  <div><b>Nov 11</b>Second relationship reported; he resigns</div>
+  <div><b>Nov 20</b>Trump: "a country of second chances"</div>
+  <div><b>Nov 23</b>Reinstated; stock jumps about 30%</div>
+ </div>
+ <p style="margin-top:5cqh;opacity:.85">NVIDIA lost about <span class="hl">$2.7 trillion</span> in value from its Oct 6 peak to Nov 20.</p>
+</section>
+
+<section class="slide pink" data-n="Turn the story. Everyone covered the affair. We followed the company.">
+ <div class="k">The company in the middle</div>
+ <div class="big">Megaspeed</div>
+ <p style="margin-top:3cqh;max-width:70cqw">A Singapore "cloud" firm that bought <b>more than $4 billion</b> of NVIDIA chips, and has been under U.S. investigation since 2024.</p>
+</section>
+
+<section class="slide light" data-n="Live demo option: open network.html and click 'Before Oct 2023', then 'Shared people'.">
+ <h2>Follow the paper</h2>
+ <div class="chain">
+  <div><b>Shenzhen 7Road</b>Chinese video-game company</div><i>→</i>
+  <div><b>7Road International</b>Singapore, 2015. Renamed Megaspeed, 2023</div><i>→</i>
+  <div class="x"><b>Swiftdata</b>Set up Oct 31, 2023. Owner: Tan Yong Pong</div><i>→</i>
+  <div class="x"><b>4 subsidiaries</b>Malaysia ×3, Thailand. Plus Indonesia</div>
+ </div>
+ <p style="margin-top:5cqh">Former director on file: <b>HUANG LE</b>. Pink = blacklisted Nov 23. Source: Sayari registry data.</p>
+</section>
+
+<section class="slide" data-n="The point: all of this was public before the blacklist. Live demo option: play.html, Game 2.">
+ <h2>Six red flags, all public</h2>
+ <div class="g g3">
+  <div class="box"><b>The rename</b><span>From game publishing to data hosting</span></div>
+  <div class="box"><b>New companies, fast</b><span>Five in about 12 months, 2023–24</span></div>
+  <div class="box"><b>Same people</b><span>One secretary for all three Malaysian firms</span></div>
+  <div class="box"><b>Next-door offices</b><span>Units B0341 and B0342, same building</span></div>
+  <div class="box"><b>Offshore layers</b><span>Cayman Islands holding companies</span></div>
+  <div class="box"><b>Nominee fingerprints</b><span>Four directors registered at many firms</span></div>
+ </div>
+</section>
+
+<section class="slide light" data-n="These are literal customs line items. Key fact: NVIDIA put Megaspeed on its no-sell list in June 2025, but the chips kept coming through server makers.">
+ <h2>The receipts</h2>
+ <div class="rc">
+  <div><span>2025-12-10 · Taiwan → Megaspeed</span><em>MODULE NV GPU B200 AIR SINGLE 4PCS</em></div>
+  <div><span>Dec 2025–Jun 2026 · Taiwan → Indonesia</span><em>MODULE NVIDIA GPU H100 SINGLE</em></div>
+  <div><span>Jan 2025–Feb 2026 · into SpeedMatrix</span><em>2,033 shipments</em></div>
+  <div><span>Top supplier: AIVRES (Inspur, flagged)</span><em>1,294 shipments</em></div>
+ </div>
+ <p style="margin-top:3.5cqh">All of it <b>after</b> NVIDIA's June 2025 "no sell" decision.</p>
+</section>
+
+<section class="slide" data-n="Live demo option: journey.html, autoplay. The remote-access loophole was only closed by the Nov 16 rule.">
+ <h2>Two ways chips "reach" China</h2>
+ <div class="g g2">
+  <div class="box"><b>Move the boxes</b><span>Front company, third country, dummy servers for inspectors. The Supermicro case: $2.5B.</span></div>
+  <div class="box" style="border-color:#2e8fbd"><b>Move the computing</b><span>Chips stay in Malaysia and are rented over the internet. Megaspeed reportedly ran chips for Alibaba. Legal until Nov 16, 2026.</span></div>
+ </div>
+</section>
+
+<section class="slide light" data-n="Same playbook: front company, third country, fake end user, China.">
+ <h2>Megaspeed isn't alone</h2>
+ <div class="g g3">
+  <div><div class="big" style="font-size:8cqw">$2.5B</div><p>Supermicro co-founder, indicted Mar 2026</p></div>
+  <div><div class="big" style="font-size:8cqw">130</div><p>servers: an NVIDIA manager, indicted in Taiwan, Aug 2026</p></div>
+  <div><div class="big" style="font-size:8cqw">$300M</div><p>Earthmade Computer, charged Oct 2026</p></div>
+ </div>
+</section>
+
+<section class="slide" data-n="Read this slide slowly. This is the most important lesson about investigating: say exactly what the records show.">
+ <h2>What we <span class="hl">can't</span> prove</h2>
+ <ul>
+  <li>No one in the Megaspeed story has been criminally charged.</li>
+  <li>Officials disagree about whether Alice Huang was a spy.</li>
+  <li>"HUANG LE" in the registry is probably her, but unconfirmed.</li>
+  <li>Director "Kang Kai" is not Kang Wei. A shared surname is a lead, not proof.</li>
+  <li>Customs records show chips arriving in Malaysia, not leaving for China.</li>
+ </ul>
+</section>
+
+<section class="slide pink" data-n="Open the floor. Pick one question if time is short.">
+ <h2>Let's discuss</h2>
+ <ul>
+  <li>Should a CEO's private life be a national-security issue?</li>
+  <li>Who should catch diversion: the chipmaker, the server maker or the government?</li>
+  <li>The board reversed itself after the President weighed in. Is that good governance?</li>
+  <li>The red flags were public. Why did action take until Nov 2026?</li>
+ </ul>
+</section>
+
+<section class="slide light" data-n="Point people to the site to play the games themselves.">
+ <div class="k">Explore it yourself</div>
+ <h1 style="font-size:6.5cqw">bkrashi.github.io/<br>nvidia-saga</h1>
+ <p style="margin-top:4cqh">Timeline · Network map · Chip journey · Games · Sources<br><span style="opacity:.7">Research: Sayari (registries, ownership, customs) + Tavily (news, primary documents)</span></p>
+ <div><span class="stamp">THANK YOU</span></div>
+</section>
+
+</div></div>
+<div class="notes" id="notes" hidden></div>
+<div class="bar">
+ <a href="index.html">✕ Exit</a>
+ <button id="p">←</button><span class="ct" id="ct"></span><button id="n">→</button>
+ <button id="nb">Notes (N)</button><button id="fs">Fullscreen (F)</button>
+ <span class="help">← → or space to move</span>
+</div>
+<script>
+{
+const S=[...document.querySelectorAll('.slide')];let i=0;const $=id=>document.getElementById(id);
+try{const h=parseInt(location.hash.slice(2));if(h>0&&h<=S.length)i=h-1;}catch(e){}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('on',j===i));$('ct').textContent=(i+1)+' / '+S.length;$('prog').style.width=((i+1)/S.length*100)+'%';$('notes').innerHTML='<b>Speaker notes:</b> '+S[i].dataset.n;history.replaceState(null,'','#s'+(i+1));}
+function notes(){$('notes').hidden=!$('notes').hidden;}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}}
+$('p').onclick=()=>go(i-1);$('n').onclick=()=>go(i+1);$('nb').onclick=notes;$('fs').onclick=fs;
+$('deck').addEventListener('click',e=>{const r=$('deck').getBoundingClientRect();go(e.clientX-r.left<r.width/3?i-1:i+1)});
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='n'||e.key==='N')notes();if(e.key==='f'||e.key==='F')fs();if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);});
+let x0=null;$('deck').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});$('deck').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?i+1:i-1);x0=null;});
+go(i);
+}
+</script>
+</body>
+</html>
